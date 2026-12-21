@@ -1,8 +1,10 @@
+import { FirmaKaizaia } from './FirmaKaizaia';
 import Link from 'next/link';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 
 export async function Footer() {
   const t = await getTranslations('common');
+  const locale = await getLocale();
   return (
     <footer className="mt-12 border-t border-border pb-nav">
       <div className="mx-auto max-w-app px-4 py-6 lg:px-8">
@@ -15,6 +17,7 @@ export async function Footer() {
             {t('appName')} · {new Date().getFullYear()}
           </Link>
         </div>
+        <FirmaKaizaia id="ventaja" lang={locale} className="text-muted" />
       </div>
     </footer>
   );
